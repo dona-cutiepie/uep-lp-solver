@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="assets/uep-logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP Solver | UEP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/uep-logo.png" alt="University of Eastern Philippines seal"><span>UNIVERSITY OF EASTERN PHILIPPINES<br><small>Linear Programming Simple Solver</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a class="active" href="solver.html">Solver</a>
+      <a href="reviewer.html">Reviewer</a><a href="team.html">About Team</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="page-heading">
+    <p class="eyebrow">PRACTICE TOOL · SIMPLEX METHOD</p>
+    <h1>Linear Programming Solver</h1>
+    <p>Enter a maximization or minimization model. The solver shows every iteration, highlighted pivot information, step-by-step pivot elimination, exact fraction values, a graph (for 2 variables), and TRUE/FALSE verification. Decision variables are assumed to be non-negative.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">Quick guide: How to use the simplex solver</h2>
+    <ol>
+      <li><b>Choose the objective:</b> select Maximize or Minimize and enter the objective coefficients in variable order. For example, <code>1.5, 1.2</code> means Z = 1.5x + 1.2y. With 3 or more variables they are named s1, s2, s3, … (slack variables are then t1, t2, …)</li>
+      <li><b>Enter constraints:</b> type one coefficient for each variable, choose ≤, ≥, or =, and enter the right-hand-side value.</li>
+      <li><b>Solve the model:</b> read the tableaus in order. The highlighted pivot cell identifies the pivot element.</li>
+      <li><b>Check the result:</b> review the optimal variable values, objective value, and constraint verification at the end.</li>
+    </ol>
+    <p><b>Simplex terms from the lesson:</b> The <b>pivot column</b> is selected from the most negative eligible entry in the Z row. The <b>pivot row</b> is selected using the smallest non-negative ratio (RHS ÷ positive pivot-column entry). The <b>pivot element</b> is where that row and column meet. For <b>pivot elimination</b>, divide the pivot row by the pivot element, then use row operations to make the other entries in that column zero.</p>
+    <p><b>Important:</b> A feasible region is the area satisfying all constraints. The optimal solution is found at a feasible corner point for a bounded linear programming problem.</p>
+  </section>
+
+  <div class="solver-layout">
+    <form class="panel solver-form" id="solverForm">
+      <h2>Enter Your LP Model</h2>
+      <div class="form-row">
+        <label>Objective Type
+          <select id="goal"><option value="max">Maximize</option><option value="min">Minimize</option></select>
+        </label>
+        <label>Objective Function (Z =)
+          <input id="objective" type="text" value="1.5, 1.2" placeholder="Example: 1/2, 3/4" required>
+        </label>
+      </div>
+      <p class="help">Enter one coefficient for each variable, separated by commas. Example: 3/2, 6/5 means Z = (3/2)x + (6/5)y. Fractions such as 1/2 and 3/4 are accepted.</p>
+
+      <div class="constraint-head">
+        <h2>Constraints</h2>
+        <button class="button button-small button-outline-dark" type="button" id="addConstraint">+ Add constraint</button>
+      </div>
+      <p class="help">Enter one coefficient for each variable, in the same order as the objective function.</p>
+      <div id="constraints" class="constraints-list">
+        <div class="constraint-row">
+          <input class="coefficients" type="text" value="2, 3" aria-label="Constraint coefficients" required>
+          <select class="relation" aria-label="Constraint relation"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select>
+          <input class="rhs" type="text" inputmode="decimal" value="24" aria-label="Right hand side" required>
+          <button class="remove-constraint" type="button" aria-label="Remove constraint">×</button>
+        </div>
+        <div class="constraint-row">
+          <input class="coefficients" type="text" value="6, 3" aria-label="Constraint coefficients" required>
+          <select class="relation" aria-label="Constraint relation"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select>
+          <input class="rhs" type="text" inputmode="decimal" value="48" aria-label="Right hand side" required>
+          <button class="remove-constraint" type="button" aria-label="Remove constraint">×</button>
+        </div>
+      </div>
+      <label class="check-line"><input type="checkbox" checked disabled> Non-negativity: x, y (or s1, s2, s3, …) ≥ 0</label>
+      <div class="button-row">
+        <button class="button button-primary" type="submit">Solve LP Model</button>
+        <button class="button button-outline-dark" type="button" id="resetSolver">Reset example</button>
+      </div>
+      <button class="text-button" type="button" id="shareModel">Copy shareable URL</button>
+      <p id="shareStatus" class="help" aria-live="polite"></p>
+    </form>
+
+    <section class="panel results-panel" aria-live="polite">
+      <h2>Solution Steps</h2>
+      <div id="resultMessage" class="result-placeholder">Enter your LP model, then select <b>Solve LP Model</b>. The solution and simplex steps will appear here.</div>
+      <div id="resultDetails"></div>
+    </section>
+  </div>
+
+  <p class="note"><b>Scope:</b> This educational solver handles continuous linear programming models with non-negative variables and ≤, ≥, or = constraints, including models that need artificial variables. Enter whole numbers, decimals, or fractions such as 3/4. All values are calculated exactly and shown as proper or improper fractions (never mixed numbers). It can identify infeasible and unbounded models. It does not handle integer/binary restrictions or nonlinear models.</p>
+</main>
+<footer class="site-footer">University of Eastern Philippines · BSIT 2E</footer>
+<script src="js/script.js"></script>
+<script src="js/solver.js"></script>
+</body>
+</html>
